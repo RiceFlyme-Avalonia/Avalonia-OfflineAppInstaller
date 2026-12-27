@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- 仅 Windows 桌面运行；UI 全走 Avalonia + AXAML，不启用 WinForms/WPF -->
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>OfflineAppInstaller</RootNamespace>
+    <AssemblyName>OfflineAppInstaller</AssemblyName>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>Assets\logo.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Product>软件离线安装器</Product>
+    <Description>本地安装包 / 离线源清单批量静默安装，适用于 PE 或无网络环境；不联网下载。</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.5" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.5" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.5" />
+  </ItemGroup>
+
+  <!-- 图标等资源：avares://OfflineAppInstaller/Assets/... -->
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <!-- 裁剪保护：本程序集 Models 由 System.Text.Json 反序列化，
+    裁剪静态分析看不到 JSON 属性绑定，会把只读属性元数据移除；整体扎根保留全部成员。 -->
+  <ItemGroup>
+    <TrimmerRootAssembly Include="OfflineAppInstaller" />
+  </ItemGroup>
+
+</Project>
